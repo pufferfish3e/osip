@@ -1,4 +1,19 @@
+# Dependencies
 node_modules/
+
+# Secrets (keep the shareable template)
 .env
 .env.*
 !.env.example
+
+# Deployment and tooling
+.vercel/
+coverage/
+*.log
+npm-debug.log*
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

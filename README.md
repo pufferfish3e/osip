@@ -1,6 +1,47 @@
-# Aura farm companion
+# Aura Farm Companion
 
-Mobile-first HTML, Tailwind CSS, and vanilla JavaScript PWA. This is the interactive prototype milestone in `PLAN.md`, with a Revolut-inspired visual system adapted for farming. It does not use Revolut's private UI kit.
+An offline-first mobile web app (PWA) for paddy farmers: farm and field records, dated tasks, weather, drone-pilot bookings, a sourced farming library, and AI plant diagnosis in English, Malay and Chinese.
+
+Built in September 2026 for Singapore Polytechnic's Overseas Sustainable Innovation Project. Live demo: https://aurafarming-eight.vercel.app
+
+## Highlights
+
+- **Offline first:** the install shrank from 16.65 MB to 2.09 MB (87% smaller) by caching photos on demand and lazy-loading the publication catalogue. Records, drafts and language settings stay on the device.
+- **AI plant diagnosis:** photos are resized in the browser, then sent to a server-only endpoint that calls the OpenAI Responses API with image input and structured output. The API key never reaches the client, and answers come back in the user's chosen language.
+- **Three languages:** English, Bahasa Melayu and Simplified Chinese across the UI, AI answers and plant-problem search.
+- **Tested without paid calls:** Node's built-in test runner covers state, forms, renderers, the service worker and the static server. AI provider responses are mocked.
+
+## Tech stack
+
+Vanilla JavaScript (ES modules), Tailwind CSS 4, GSAP, Leaflet, a Service Worker, a small Node server (`server.mjs`) and Vercel.
+
+## Project layout
+
+| Path | What's there |
+| --- | --- |
+| `src/` | App modules: routing, state store, farm, tasks, bookings, plant help, i18n |
+| `src/locales/` | English, Malay and Chinese strings |
+| `server/` | Server-only API handlers (plant analysis, search, translation, spray config) |
+| `server.mjs`, `app.js` | Static server with a public-file allowlist, and the Vercel entry point |
+| `sw.js` | Service worker for the offline shell and on-demand photo cache |
+| `content/articles/` | Bundled farming guides and publication metadata |
+| `data/` | Demo and new-user starting templates |
+| `tests/` | Node test runner suites |
+
+## Quick start
+
+```sh
+npm install
+npm run build
+npm run dev        # http://127.0.0.1:4173
+npm test
+```
+
+Photo analysis and AI search need an `OPENAI_API_KEY` in `.env` (copy `.env.example`). Everything else works without a key.
+
+---
+
+The sections below are the full project notes.
 
 ## Local data templates
 
